@@ -1,0 +1,13 @@
+/* =========================================================
+   웹폰트 (프로젝트 안 assets/fonts 파일 사용 — 외부 CDN 호출 없음)
+   - Pretendard v1.3.9 (SIL OFL 1.1, assets/fonts/Pretendard-LICENSE.txt)
+     출처: github.com/orioncactus/pretendard
+   - 전주공예고딕체 Regular (한국전통문화전당 전주공예품전시관, 무료·웹 임베딩 허용, 폰트 파일 판매·재배포 금지)
+     출처: 눈누 projectnoonnu/noonfonts_2310
+   Typography/Head/1이 쓰는 JeonjuCraft_Go, 나머지 텍스트 스타일이 쓰는 Pretendard
+   ========================================================= */
+@font-face { font-family: "Pretendard"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
+@font-face { font-family: "JeonjuCraft_Go"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/JeonjuCraftGoR.woff2") format("woff2"); }

@@ -1,0 +1,145 @@
+/* =========================================================
+   디자인 토큰 — 디자인시스템_토큰계획.md (v7) / Figma 변수 이름 그대로
+   Color: Atomic → Semantic 2층 / Spacing·Radius 1층 / Typography 변수 + 텍스트 스타일 7개
+   ========================================================= */
+:root {
+  /* ---------- Color · Atomic ---------- */
+  --blue-100: #F3F9FF;
+  --blue-200: #D5E4FF;
+  --blue-300: #BED0FF;
+  --blue-400: #A4C4FF;
+  --blue-500: #3877ED;
+  --blue-600: #2F65BF;
+  --blue-700: #295393;
+  --blue-800: #244069;
+  --blue-900: #202E41;
+
+  --white: #FFFFFF;
+  --neutral-100: #F6F6F6;
+  --neutral-200: #D9D9D9;
+  --neutral-300: #CFCFCF;
+  --neutral-400: #B1B1B1;
+  --neutral-500: #939393;
+  --neutral-600: #727272;
+  --neutral-700: #525252;
+  --neutral-800: #353535;
+  --neutral-900: #1B1B1B;
+  --black: #000000;
+
+  /* ---------- Color · Semantic ---------- */
+  --foreground-neutral-primary: var(--black);
+  --foreground-neutral-secondary: var(--neutral-700);
+  --foreground-neutral-tertiary: var(--neutral-500);
+  --foreground-neutral-inverse: var(--white);
+  --foreground-neutral-disabled: var(--neutral-400);
+  --foreground-brand-primary: var(--blue-500);
+  --foreground-brand-secondary: var(--blue-400);
+
+  --surface-neutral-primary: var(--white);
+  --surface-neutral-secondary: var(--neutral-100);
+  --surface-neutral-tertiary: var(--neutral-300);
+  --surface-neutral-disabled: var(--neutral-200);
+  --surface-brand-primary: var(--blue-500);
+  --surface-brand-pressed: var(--blue-600);
+  --surface-brand-secondary: var(--blue-100);
+  --surface-brand-tertiary: var(--blue-200);
+  --surface-inverse-primary: var(--black);
+  --surface-inverse-pressed: var(--neutral-800);
+  --surface-inverse-secondary: var(--blue-900);
+
+  /* 투명도 색 (Figma 색 스타일) — 원본 Atomic @ 투명도 */
+  --surface-overlay-dim: rgb(0 0 0 / 0.48);        /* Black @ 48% */
+  --surface-glass-dark: rgb(0 0 0 / 0.20);         /* Black @ 20% */
+  --surface-glass-light: rgb(217 217 217 / 0.21);  /* Neutral200 @ 21% */
+  --surface-glass-handle: rgb(255 255 255 / 0.59); /* White @ 59% */
+  --surface-glass-pressed: rgb(255 255 255 / 0.20);/* White @ 20% */
+  --border-neutral-subtle: rgb(0 0 0 / 0.09);      /* Black @ 9% */
+  --border-neutral-inverse: var(--white);
+  --border-brand-primary: var(--blue-500);
+  --border-neutral-disabled: var(--neutral-300);
+
+  /* 그라데이션 (Figma 색 스타일) */
+  --surface-brand-gradient: linear-gradient(180deg, rgb(255 255 255 / 0) 0%, var(--blue-300) 143.84%);
+  --surface-overlay-gradient: linear-gradient(180deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 1) 100%);
+
+  /* ---------- Spacing ---------- */
+  --spacing-gap-0: 0px;
+  --spacing-gap-6: 6px;
+  --spacing-gap-8: 8px;
+  --spacing-gap-10: 10px;
+  --spacing-gap-11: 11px;
+  --spacing-gap-12: 12px;
+  --spacing-gap-20: 20px;
+  --spacing-gap-25: 25px;
+  --spacing-gap-39: 39px;
+  --spacing-padding-3: 3px;
+  --spacing-padding-4: 4px;
+  --spacing-padding-9: 9px;
+  --spacing-padding-11: 11px;
+  --spacing-padding-12: 12px;
+  --spacing-padding-15: 15px;
+  --spacing-padding-16: 16px;
+
+  /* ---------- Radius ---------- */
+  --radius-screen-none: 0px;
+  --radius-screen-default: 20px;
+  --radius-image-poster: 5px;
+  --radius-image-thumbnail: 7px;
+  --radius-card-poster: 6px;
+  --radius-card-default: 13px;
+  --radius-card-stacked: 12px;
+  --radius-toggle-default: 13px;
+  --radius-button-default: 31px;
+  --radius-button-stacked: 29px;
+  --radius-chip-default: 32.12px;
+  --radius-nav-default: 38px;
+  --radius-circle-full: 9999px;
+
+  /* ---------- Stroke / Size ---------- */
+  --stroke-width-default: 1px;
+  --size-iconbutton-medium: 40px;
+  --size-iconbutton-large: 60px;
+  --size-icon-medium: 20px;
+  --size-icon-large: 24px;
+
+  /* ---------- Typography 변수 ---------- */
+  /* 폰트 파일은 css/fonts.css에서 연결. 로드 실패 시 Noto Sans KR → 맑은 고딕으로 대체 */
+  --typography-family-primary: "Pretendard", "Pretendard Variable", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --typography-family-brand: "JeonjuCraft_Go", "JeonjuCraftGo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --typography-weight-regular: 400;
+  --typography-weight-medium: 500;
+  --typography-weight-semibold: 600;
+  --typography-weight-bold: 700;
+  --typography-size-head: 17px;
+  --typography-size-head3: 15px;
+  --typography-size-body: 11px;
+  --typography-size-caption: 10px;
+  --typography-lineheight-head1: 28px;
+  --typography-lineheight-head2: 24px;
+  --typography-lineheight-body: 16px;
+  --typography-lineheight-caption: 14px;
+  --typography-letterspacing-head1: -0.2px;
+  --typography-letterspacing-default: 0px;
+
+  /* ---------- Elevation (그림자 스타일 6개) ---------- */
+  --elevation-card-default: drop-shadow(0 1px 2px rgb(0 0 0 / 0.18));
+  --elevation-card-poster: -0.19px 0 5.04px 0 rgb(0 0 0 / 0.13);
+  --elevation-nav-default: drop-shadow(0 0 4px rgb(0 0 0 / 0.08));
+  --elevation-chip-default: 0 0 6.59px 0 rgb(255 255 255 / 0.74);
+  --elevation-toggle-blur: 12px;   /* GLASS 효과 → backdrop-filter */
+  --elevation-handle-blur: 4px;
+
+  /* ---------- Motion (구현용) ---------- */
+  --motion-fast: 120ms;
+  --motion-base: 240ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- 텍스트 스타일 7개 ---------- */
+.t-head-1 { font-family: var(--typography-family-brand); font-weight: var(--typography-weight-regular); font-size: var(--typography-size-head); line-height: var(--typography-lineheight-head1); letter-spacing: var(--typography-letterspacing-head1); }
+.t-head-2 { font-family: var(--typography-family-primary); font-weight: var(--typography-weight-bold); font-size: var(--typography-size-head); line-height: var(--typography-lineheight-head2); letter-spacing: var(--typography-letterspacing-default); }
+.t-head-3 { font-family: var(--typography-family-primary); font-weight: var(--typography-weight-semibold); font-size: var(--typography-size-head3); line-height: var(--typography-lineheight-head2); letter-spacing: var(--typography-letterspacing-default); }
+.t-body-1 { font-family: var(--typography-family-primary); font-weight: var(--typography-weight-regular); font-size: var(--typography-size-body); line-height: var(--typography-lineheight-body); letter-spacing: var(--typography-letterspacing-default); }
+.t-body-2 { font-family: var(--typography-family-primary); font-weight: var(--typography-weight-semibold); font-size: var(--typography-size-body); line-height: var(--typography-lineheight-body); letter-spacing: var(--typography-letterspacing-default); }
+.t-caption-1 { font-family: var(--typography-family-primary); font-weight: var(--typography-weight-medium); font-size: var(--typography-size-caption); line-height: var(--typography-lineheight-caption); letter-spacing: var(--typography-letterspacing-default); }
+.t-caption-2 { font-family: var(--typography-family-primary); font-weight: var(--typography-weight-semibold); font-size: var(--typography-size-caption); line-height: var(--typography-lineheight-caption); letter-spacing: var(--typography-letterspacing-default); }

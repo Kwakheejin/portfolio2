@@ -1,0 +1,54 @@
+/* =========================================================
+   레이아웃 — 앱 셸, 디바이스 프레임(390×844 세로 / 844×390 가로), 화면 전환
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--neutral-100);
+  font-family: var(--typography-family-primary);
+  color: var(--foreground-neutral-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+p, h1, h2, h3 { margin: 0; }
+img { -webkit-user-drag: none; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+
+.app { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+/* 디바이스: 화면 크기는 data-orientation으로, 배율·회전은 app.js가 transform으로 맞춤 */
+.device {
+  position: relative; flex-shrink: 0;
+  width: 390px; height: 844px;
+  border-radius: var(--radius-screen-default);
+  overflow: hidden;
+  overflow: clip;
+  background: var(--surface-neutral-primary);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.12);
+  transform-origin: center center;
+}
+.device[data-orientation="landscape"] { width: 844px; height: 390px; background: var(--surface-inverse-primary); }
+
+.screen {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  overflow: clip; /* 화면 밖으로 넘친 배경 레이어 때문에 포커스 시 화면이 밀리지 않도록 */
+  border-radius: var(--radius-screen-default);
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--motion-base) ease, visibility 0s linear var(--motion-base);
+}
+.screen.is-active { opacity: 1; visibility: visible; transition: opacity var(--motion-base) ease; }
+
+/* 세로 스크롤 화면(3_나의공연 390×1025) */
+.screen__scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+.screen__scroll::-webkit-scrollbar { display: none; }
+
+/* 공통 배치 도우미 */
+.abs { position: absolute; }
+.layer-img { position: absolute; display: block; max-width: none; pointer-events: none; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
