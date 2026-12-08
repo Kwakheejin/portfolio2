@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#3877ED" />
   <title>공연을 새로운 감각으로 — 뮤지컬 관람 보조 앱</title>
   <link rel="preload" href="assets/fonts/Pretendard-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/JeonjuCraftGoR.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -43,12 +42,12 @@
       <div class="top-icons">
         <img src="assets/icons/header-icons.svg" alt="" />
         <button class="top-icons__hit top-icons__hit--bell" type="button" aria-label="알림 (준비 중)" title="알림 — 준비 중" aria-disabled="true"></button>
-        <button class="top-icons__hit top-icons__hit--user" type="button" aria-label="마이페이지 (준비 중)" title="마이페이지 — 준비 중" aria-disabled="true"></button>
+        <a class="top-icons__hit top-icons__hit--user" href="#/mypage" aria-label="마이페이지"></a>
       </div>
 
       <section class="home__hero" aria-labelledby="home-title">
         <div class="home__heading">
-          <h1 class="t-head-1" id="home-title">공연을 새로운 감각으로</h1>
+          <h1 class="home__title" id="home-title"><img src="assets/img/title-home.svg" width="172" height="16" alt="공연을 새로운 감각으로" /></h1>
           <p class="t-body-1">아래 공연은 시각화 및 진동 서비스를 지원하는 공연입니다.</p>
         </div>
         <div class="carousel" id="carousel" tabindex="0" aria-label="지원 공연 목록 (좌우로 넘기기)">
@@ -96,7 +95,7 @@
               <span class="article-card__info t-body-1">NOL 유니플렉스 2관 | 2026.12.07 (월) 17시</span>
               <span class="article-card__info t-body-1">A구역 16열 23번 좌석</span>
             </div>
-            <a class="btn btn--main" href="#/view/1">공연 관람 시작하기<img class="icon icon-16" src="assets/icons/arrow-right-white.svg" alt="" /></a>
+            <a class="btn btn--main" href="#/my">공연 관람 시작하기<img class="icon icon-16" src="assets/icons/arrow-right-white.svg" alt="" /></a>
           </div>
         </article>
       </section>
@@ -106,7 +105,6 @@
           <span class="qr-action__circle"><img class="icon icon-24" src="assets/icons/qr.svg" alt="" /></span>
           <span class="qr-action__label t-caption-2">QR코드 스캔하기</span>
         </a>
-        <nav class="bottom-nav" aria-label="하단 메뉴" data-nav></nav>
       </div>
     </section>
 
@@ -114,7 +112,7 @@
     <section class="screen qr" id="screen-qr" data-route="qr" aria-label="QR코드 스캔">
       <div class="qr__bg" aria-hidden="true"><img src="assets/img/qr-bg.png" alt="" /></div>
       <div class="qr__topbar">
-        <button class="icon-btn icon-btn--inverse" type="button" data-back aria-label="뒤로 가기"><img class="icon icon-20" src="assets/icons/back-white.svg" alt="" /></button>
+        <button class="icon-btn icon-btn--inverse" type="button" data-back="home" aria-label="뒤로 가기 (홈으로)"><img class="icon icon-20" src="assets/icons/back-white.svg" alt="" /></button>
         <h1 class="qr__title t-head-2">QR코드 스캔</h1>
       </div>
       <div class="qr__area">
@@ -137,7 +135,7 @@
           </div>
         </div>
         <img class="connect-sheet__check" src="assets/icons/check.svg" alt="" />
-        <a class="btn btn--main btn--block" href="#/view/1">공연 관람하기<img class="icon icon-16" src="assets/icons/arrow-right-btn.svg" alt="" /></a>
+        <a class="btn btn--main btn--block" href="#/my">공연 관람하기<img class="icon icon-16" src="assets/icons/arrow-right-btn.svg" alt="" /></a>
       </div>
     </section>
 
@@ -153,7 +151,7 @@
           <div class="top-icons">
             <img src="assets/icons/header-icons-my.svg" alt="" />
             <button class="top-icons__hit top-icons__hit--bell" type="button" aria-label="알림 (준비 중)" title="알림 — 준비 중" aria-disabled="true"></button>
-            <button class="top-icons__hit top-icons__hit--user" type="button" aria-label="마이페이지 (준비 중)" title="마이페이지 — 준비 중" aria-disabled="true"></button>
+            <a class="top-icons__hit top-icons__hit--user" href="#/mypage" aria-label="마이페이지"></a>
           </div>
 
           <div class="my__main">
@@ -192,7 +190,105 @@
           </div>
         </div>
       </div>
-      <nav class="bottom-nav my__nav" aria-label="하단 메뉴" data-nav></nav>
+    </section>
+
+    <!-- ===================== 6_마이페이지 ===================== -->
+    <section class="screen mypage" id="screen-mypage" data-route="mypage" aria-label="마이페이지">
+      <div class="screen__scroll">
+        <div class="mypage__canvas">
+          <div class="my__ribbon my__ribbon--2" aria-hidden="true"><div><img src="assets/img/ribbon-blue-2.png" alt="" /></div></div>
+          <div class="my__ribbon mypage__ribbon--3" aria-hidden="true"><div><img src="assets/img/ribbon-blue-2.png" alt="" /></div></div>
+          <div class="my__ribbon my__ribbon--1" aria-hidden="true"><div><img src="assets/img/ribbon-blue-2.png" alt="" /></div></div>
+          <div class="my__gradient"></div>
+
+          <div class="top-icons">
+            <img src="assets/icons/header-icons-my.svg" alt="" />
+            <button class="top-icons__hit top-icons__hit--bell" type="button" aria-label="알림 (준비 중)" title="알림 — 준비 중" aria-disabled="true"></button>
+            <a class="top-icons__hit top-icons__hit--user" href="#/mypage" aria-label="마이페이지"></a>
+          </div>
+
+          <div class="my__main">
+            <section class="my__section" aria-labelledby="mypage-title">
+              <div class="section-header"><h1 class="section-header__title t-head-3" id="mypage-title">마이페이지</h1></div>
+              <div class="list-card">
+                <div class="profile">
+                  <span class="profile__avatar"><img class="icon icon-24" src="assets/icons/avatar-user.svg" alt="" /></span>
+                  <div class="profile__info">
+                    <p class="profile__name t-head-2">사용자 님</p>
+                    <p class="profile__meta t-caption-1">관람한 공연 2편 · 연결된 공연 1편</p>
+                  </div>
+                  <button class="link-btn t-caption-2" type="button" title="프로필 편집 — 준비 중" aria-disabled="true">프로필 편집</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="my__section" aria-labelledby="history-title">
+              <div class="section-header">
+                <h2 class="section-header__title t-head-3" id="history-title">관람 기록</h2>
+                <span class="section-header__meta t-body-1">총 2건</span>
+              </div>
+              <div class="mypage__posters">
+                <article class="poster-card">
+                  <div class="poster-card__media"><img src="assets/img/poster-chunpung.png" alt="춘풍처도 온다 포스터" style="inset:0;width:100%;height:100%;object-fit:cover" /></div>
+                  <h3 class="poster-card__title t-body-2">&lt;춘풍처도 온다&gt;</h3>
+                  <span class="poster-card__date t-caption-1">2026.11.27 - 12.24</span>
+                  <span class="poster-card__venue t-caption-1">하늘극장</span>
+                </article>
+                <article class="poster-card">
+                  <div class="poster-card__media"><img src="assets/img/poster-frozen.png" alt="겨울왕국 포스터" style="left:0;top:-3.74%;width:100%;height:116.19%" /></div>
+                  <h3 class="poster-card__title t-body-2">겨울왕국</h3>
+                  <span class="poster-card__date t-caption-1">2026.08.13 - 03.01</span>
+                  <span class="poster-card__venue t-caption-1">샤롯데씨어터</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="my__section" aria-labelledby="prefs-title">
+              <div class="section-header"><h2 class="section-header__title t-head-3" id="prefs-title">관람 기본 설정</h2></div>
+              <div class="list-card">
+                <a class="list-row" href="#/view/2/settings">
+                  <span class="list-row__label t-body-2">진동 세기</span>
+                  <span class="list-row__right"><span class="list-row__value t-caption-1" data-pref="vibrationLevel">70%</span><img class="icon icon-16" src="assets/icons/chevron-right.svg" alt="" /></span>
+                </a>
+                <a class="list-row" href="#/view/2/settings">
+                  <span class="list-row__label t-body-2">화면 밝기</span>
+                  <span class="list-row__right"><span class="list-row__value t-caption-1" data-pref="brightness">40%</span><img class="icon icon-16" src="assets/icons/chevron-right.svg" alt="" /></span>
+                </a>
+                <a class="list-row" href="#/view/2/settings">
+                  <span class="list-row__label t-body-2">자막 크기</span>
+                  <span class="list-row__right"><span class="list-row__value t-caption-1" data-pref="captionSize">보통</span><img class="icon icon-16" src="assets/icons/chevron-right.svg" alt="" /></span>
+                </a>
+                <div class="list-row list-row--toggle">
+                  <span class="list-row__label t-body-2" id="bg-effect-label">배경 효과</span>
+                  <span class="list-row__right">
+                    <button class="toggle" type="button" role="switch" id="toggle-background" aria-checked="true" aria-labelledby="bg-effect-label">
+                      <span class="toggle__label t-caption-1">ON</span><img class="toggle__knob" src="assets/icons/toggle-knob-solid.svg" alt="" />
+                    </button>
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <section class="my__section" aria-labelledby="etc-title">
+              <div class="section-header"><h2 class="section-header__title t-head-3" id="etc-title">기타</h2></div>
+              <div class="list-card">
+                <button class="list-row" type="button" title="알림 설정 — 준비 중" aria-disabled="true">
+                  <span class="list-row__label t-body-2">알림 설정</span>
+                  <span class="list-row__right"><img class="icon icon-16" src="assets/icons/chevron-right.svg" alt="" /></span>
+                </button>
+                <button class="list-row" type="button" title="고객센터 — 준비 중" aria-disabled="true">
+                  <span class="list-row__label t-body-2">고객센터</span>
+                  <span class="list-row__right"><img class="icon icon-16" src="assets/icons/chevron-right.svg" alt="" /></span>
+                </button>
+                <button class="list-row" type="button" title="앱 정보 — 준비 중" aria-disabled="true">
+                  <span class="list-row__label t-body-2">앱 정보</span>
+                  <span class="list-row__right"><span class="list-row__value t-caption-1">1.0.0</span><img class="icon icon-16" src="assets/icons/chevron-right.svg" alt="" /></span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===================== 4_공연관람 + 5_상세 관람 설정 ===================== -->
@@ -290,6 +386,9 @@
       </div>
     </section>
 
+    <!-- 하단 내비 (홈·나의 공연 공용, 화면 전환 중에도 같은 자리에 고정) -->
+    <nav class="bottom-nav app-nav" id="app-nav" aria-label="하단 메뉴" data-nav></nav>
+
   </div>
 </div>
 
@@ -311,10 +410,13 @@
     </span>
     <span class="t-body-2">나의 공연</span>
   </a>
-  <button class="bottom-nav__item" type="button" data-nav-item="mypage" title="마이페이지 — 준비 중" aria-disabled="true">
-    <span class="bottom-nav__icon"><img class="bottom-nav__glyph--user" src="assets/icons/nav-user.svg" alt="" /></span>
+  <a class="bottom-nav__item" href="#/mypage" data-nav-item="mypage">
+    <span class="bottom-nav__icon">
+      <img class="bottom-nav__glyph--user is-active-only" src="assets/icons/nav-user-active.svg" alt="" />
+      <img class="bottom-nav__glyph--user is-inactive-only" src="assets/icons/nav-user.svg" alt="" />
+    </span>
     <span class="t-body-2">마이페이지</span>
-  </button>
+  </a>
 </template>
 
 <script src="js/app.js"></script>

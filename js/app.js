@@ -13,7 +13,7 @@
 
   /* ---------------- 상태 (관람 설정은 localStorage에 저장) ---------------- */
   const STORAGE_KEY = 'ppallae-viewer-settings';
-  const defaults = { caption: true, vibration: false, vibrationLevel: 70, brightness: 40, captionSize: 2 };
+  const defaults = { caption: true, vibration: false, vibrationLevel: 70, brightness: 40, captionSize: 2, background: true };
   const settings = (() => {
     try { return { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') }; }
     catch { return { ...defaults }; }
@@ -50,7 +50,9 @@
       vibrate: [120, 60, 120, 60, 200],
     },
   };
-  let currentScene = 1;
+  // 관람 순서: 2장면(희망·용기)으로 들어와서, 옆으로 넘기면 1장면(외로움·공허함)
+  const sceneOrder = [2, 1];
+  let currentScene = sceneOrder[0];
 
   /* ---------------- 디바이스 배율·회전 ---------------- */
   function fitDevice() {
@@ -71,8 +73,8 @@
   function parseRoute() {
     const hash = location.hash.replace(/^#\/?/, '');
     const [name, arg] = hash.split('/');
-    if (name === 'view') return { name: 'view', scene: arg === '2' ? 2 : 1 };
-    if (['home', 'qr', 'my'].includes(name)) return { name };
+    if (name === 'view') return { name: 'view', scene: arg === '1' ? 1 : 2, openSettings: hash.split('/')[2] === 'settings' };
+    if (['home', 'qr', 'my', 'mypage'].includes(name)) return { name };
     return { name: 'home' };
   }
 
@@ -82,6 +84,8 @@
     currentRoute = route;
 
     device.dataset.orientation = route.name === 'view' ? 'landscape' : 'portrait';
+    device.dataset.nav = ['home', 'my', 'mypage'].includes(route.name) ? 'on' : 'off';
+    $('#app-nav').toggleAttribute('inert', device.dataset.nav !== 'on');
     screens.forEach((el) => {
       const active = el.dataset.route === route.name;
       el.classList.toggle('is-active', active);
@@ -96,18 +100,27 @@
     });
 
     if (route.name === 'qr') startScan();
-    if (route.name === 'view') { closeSettings(true); setScene(route.scene, false); }
+    if (route.name === 'view') {
+      closeSettings(true);
+      setScene(route.scene, false);
+      // 마이페이지 "관람 기본 설정" 항목에서 들어오면 설정 패널을 바로 엶
+      if (route.openSettings) { history.replaceState(null, '', `#/view/${route.scene}`); openSettings(); }
+    }
     if (route.name === 'my') $('#screen-my .screen__scroll').scrollTop = 0;
+    if (route.name === 'mypage') { updatePrefs(); $('#screen-mypage .screen__scroll').scrollTop = 0; }
 
-    const titles = { home: '홈', qr: 'QR코드 스캔', my: '나의 공연', view: '공연 관람' };
+    const titles = { home: '홈', qr: 'QR코드 스캔', my: '나의 공연', mypage: '마이페이지', view: '공연 관람' };
     document.title = `${titles[route.name]} — 공연을 새로운 감각으로`;
     fitDevice();
   }
   window.addEventListener('hashchange', render);
 
-  // 뒤로 가기: 직전 화면이 있으면 그곳으로, 없으면 홈
+  // 뒤로 가기: data-back="home"이면 항상 홈(QR스캔), 그 외에는 직전 화면 → 없으면 홈
   $$('[data-back]').forEach((btn) => btn.addEventListener('click', () => {
-    if (previousRoute && previousRoute.name !== currentRoute.name) {
+    if (btn.dataset.back === 'home') {
+      clearTimeout(scanTimer);
+      location.hash = '#/home';
+    } else if (previousRoute && previousRoute.name !== currentRoute.name) {
       location.hash = previousRoute.name === 'view' ? `#/view/${previousRoute.scene}` : `#/${previousRoute.name}`;
     } else {
       location.hash = '#/home';
@@ -144,26 +157,46 @@
       carousel.scrollBy({ left: e.key === 'ArrowRight' ? STEP : -STEP, behavior: 'smooth' });
     }
   });
-  // 마우스 드래그로도 넘기기 (데스크톱)
+  // 가로 휠·트랙패드: 한 번의 동작(연속 입력이 300ms 멈출 때까지)에 한 장씩
   (() => {
-    let startX = 0; let startLeft = 0; let dragging = false; let moved = false;
+    let locked = false; let unlockTimer = null;
+    carousel.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // 세로 휠은 건드리지 않음
+      e.preventDefault();
+      clearTimeout(unlockTimer);
+      unlockTimer = setTimeout(() => { locked = false; }, 300);
+      if (locked || Math.abs(e.deltaX) < 4) return;
+      locked = true;
+      const idx = Math.max(0, Math.min(posters.length - 1, Math.round(carousel.scrollLeft / STEP) + Math.sign(e.deltaX)));
+      carousel.scrollTo({ left: idx * STEP, behavior: 'smooth' });
+    }, { passive: false });
+  })();
+
+  // 마우스 드래그로도 넘기기 (데스크톱) — 드래그 거리와 상관없이 한 장씩
+  (() => {
+    let startX = 0; let startLeft = 0; let startIdx = 0; let dragging = false; let moved = false;
     carousel.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse') return;
       dragging = true; moved = false; startX = e.clientX; startLeft = carousel.scrollLeft;
+      startIdx = Math.round(startLeft / STEP);
       carousel.setPointerCapture(e.pointerId);
     });
     carousel.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const dx = e.clientX - startX;
       if (Math.abs(dx) > 3) { moved = true; carousel.classList.add('is-dragging'); }
-      carousel.scrollLeft = startLeft - dx / currentScale();
+      const min = Math.max(0, (startIdx - 1) * STEP);
+      const max = Math.min((posters.length - 1) * STEP, (startIdx + 1) * STEP);
+      carousel.scrollLeft = Math.max(min, Math.min(max, startLeft - dx / currentScale()));
     });
     const end = () => {
       if (!dragging) return;
       dragging = false;
       carousel.classList.remove('is-dragging');
       if (moved) {
-        const idx = Math.round(carousel.scrollLeft / STEP);
+        const dx = carousel.scrollLeft - startLeft;
+        const dir = Math.abs(dx) > 20 ? Math.sign(dx) : 0; // 20px 넘게 끌면 끈 방향으로 1장
+        const idx = Math.max(0, Math.min(posters.length - 1, startIdx + dir));
         carousel.scrollTo({ left: idx * STEP, behavior: 'smooth' });
       }
     };
@@ -212,9 +245,10 @@
     if (updateHash && location.hash !== `#/view/${n}`) history.replaceState(null, '', `#/view/${n}`);
     pulse(scene.vibrate);
   }
+  // dir = 1: 다음 장면(왼쪽으로 밀기·→ 키), -1: 이전 장면(오른쪽으로 밀기·← 키)
   const nextScene = (dir) => {
-    const n = currentScene + dir;
-    if (scenes[n]) setScene(n);
+    const n = sceneOrder[sceneOrder.indexOf(currentScene) + dir];
+    if (n) setScene(n);
   };
 
   // 진동: 진동 세기(%)에 비례해 패턴 길이를 조절. 지원하지 않는 기기(데스크톱·iOS)에서는 무시됨
@@ -257,6 +291,10 @@
 
   function applyToggles() {
     viewScreen.classList.toggle('is-caption-off', !settings.caption);
+    viewScreen.classList.toggle('is-bg-off', !settings.background);
+    const bg = $('#toggle-background');
+    bg.setAttribute('aria-checked', String(settings.background));
+    $('.toggle__label', bg).textContent = settings.background ? 'ON' : 'OFF';
     btnCaption.setAttribute('aria-pressed', String(settings.caption));
     btnVibration.setAttribute('aria-pressed', String(settings.vibration));
     [[toggleCaption, settings.caption], [toggleVibration, settings.vibration]].forEach(([el, on]) => {
@@ -269,6 +307,7 @@
     settings.vibration = on; applyToggles(); saveSettings();
     if (on) pulse([80]);
   };
+  $('#toggle-background').addEventListener('click', () => { settings.background = !settings.background; applyToggles(); saveSettings(); });
   btnCaption.addEventListener('click', () => setCaption(!settings.caption));
   toggleCaption.addEventListener('click', () => setCaption(!settings.caption));
   btnVibration.addEventListener('click', () => setVibration(!settings.vibration));
@@ -338,6 +377,15 @@
       stage.style.setProperty('--scene-brightness', String(0.6 + settings.brightness / 100));
       $$('[data-scene-layer]').forEach((l) => { l.style.filter = `brightness(${0.6 + settings.brightness / 100})`; });
     }
+    updatePrefs();
+  }
+
+  // 마이페이지 "관람 기본 설정"에 현재 값 표시 (관람 화면 설정과 같은 값을 공유)
+  function updatePrefs() {
+    $$('[data-pref]').forEach((el) => {
+      const key = el.dataset.pref;
+      el.textContent = key === 'captionSize' ? CAPTION_STEPS[settings.captionSize].label : `${settings[key]}%`;
+    });
   }
 
   function setFromPointer(el, clientX, clientY) {

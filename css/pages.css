@@ -20,7 +20,10 @@
 
 .home__hero { position: absolute; left: 0; right: 0; top: 77px; padding-left: 19px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .home__heading { display: flex; flex-direction: column; align-items: center; color: var(--foreground-neutral-primary); }
-.home__heading .t-head-1 { white-space: nowrap; }
+/* 메인 타이틀(Typography/Head/1, 전주공예고딕)은 폰트 파일 대신 Figma에서 내보낸 글자 SVG로 표시.
+   글자 상자 174×28(행간 28) 안에 잉크 영역 172×16을 가운데 배치 → 폰트로 그렸을 때와 같은 위치 */
+.home__title { display: flex; align-items: center; justify-content: center; width: 174px; height: var(--typography-lineheight-head1); }
+.home__title img { display: block; width: 172px; height: 16px; }
 .home__heading .t-body-1 { width: 270px; }
 
 /* 캐러셀: 왼쪽으로 넘치는 포스터 줄을 가로 스크롤 + 스냅으로 구현 (초기 위치 = 2번째 포스터) */
@@ -37,7 +40,14 @@
 .home__stack-dim { position: absolute; left: 0; top: 0; width: 325.61px; height: 173.86px; background: var(--surface-overlay-dim); border-radius: var(--radius-card-stacked); }
 .home__stack .article-card { position: absolute; left: 0; top: 8.68px; transform: scale(0.9493); transform-origin: 0 0; opacity: 0.68; }
 
-.home__dock { position: absolute; left: calc(50% + 0.5px); bottom: 32.5px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-gap-20); }
+/* QR 버튼: 내비(아래 32.5 + 높이 63) 위로 간격 20 → bottom 115.5 (시안 Frame 11과 같은 위치) */
+.home__dock { position: absolute; left: calc(50% + 0.5px); bottom: calc(32.5px + 63px + var(--spacing-gap-20)); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+
+/* 공용 하단 내비: 화면 밖(디바이스)에 하나만 두고 홈 위치(아래 32.5)에 고정.
+   홈·나의 공연 사이를 오가도 움직이거나 깜빡이지 않고, 다른 화면에서는 숨김 */
+.app-nav { position: absolute; left: calc(50% + 0.5px); bottom: 32.5px; transform: translateX(-50%); z-index: 5; }
+.device:not([data-nav="on"]) .app-nav { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--motion-base) ease, visibility 0s linear var(--motion-base); }
+.device[data-nav="on"] .app-nav { opacity: 1; visibility: visible; transition: opacity var(--motion-base) ease; }
 .qr-action { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-gap-6); width: 66px; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .qr-action__circle { display: flex; align-items: center; justify-content: center; width: var(--size-iconbutton-large); height: var(--size-iconbutton-large); border-radius: var(--radius-circle-full); background: var(--surface-inverse-primary); transition: background-color var(--motion-fast) ease, transform var(--motion-fast) ease; }
 .qr-action:active .qr-action__circle { background: var(--surface-inverse-pressed); transform: scale(0.96); }
@@ -68,7 +78,7 @@
 .my__ribbon img { position: absolute; left: 0; top: -14.01%; width: 100%; height: 114.01%; max-width: none; }
 .my__ribbon--2 { left: calc(31.25% + 7.7px); top: -76.48px; width: 480.86px; height: 361.12px; }
 .my__ribbon--2 > div { transform: rotate(30.44deg); opacity: 0.13; }
-.my__ribbon--3 { left: calc(68.75% - 7.12px); top: 806.97px; width: 490.73px; height: 324.47px; }
+.my__ribbon--3 { left: calc(68.75% - 7.12px); top: 482.5px; width: 490.73px; height: 324.47px; }
 .my__ribbon--3 > div { transform: rotate(-155.43deg); opacity: 0.29; }
 .my__ribbon--1 { left: calc(56.25% + 4.6px); top: 927px; width: 475.96px; height: 139.16px; }
 .my__ribbon--1 > div { opacity: 0.65; }
@@ -101,7 +111,50 @@
 .link-btn { display: inline-flex; align-items: center; gap: var(--spacing-gap-6); padding: 0; border: 0; background: transparent; color: var(--foreground-brand-primary); cursor: pointer; }
 .link-btn:active { opacity: 0.6; }
 
-.my__nav { position: absolute; left: calc(50% + 0.52px); bottom: 43px; transform: translateX(-50%); z-index: 2; }
+
+/* =========================================================
+   6_마이페이지 (390×928, 화면 안에서 세로 스크롤 — 3_나의공연과 같은 배경·섹션 구조)
+   ========================================================= */
+.mypage { background: var(--surface-neutral-primary); }
+.mypage__canvas { position: relative; width: 390px; height: 928px; overflow: hidden; overflow: clip; }
+.mypage__ribbon--3 { left: calc(56.25% - 6.51px); top: 746.58px; width: 484.54px; height: 172.17px; }
+.mypage__ribbon--3 > div { transform: rotate(175.98deg); opacity: 0.29; }
+.mypage .my__section { width: 100%; }
+.mypage__posters { display: flex; gap: 14px; align-items: flex-start; }
+.mypage__posters .poster-card { scroll-snap-align: none; scroll-snap-stop: normal; }
+
+/* 리스트 카드 (Profile Card · Settings Card · Etc Card) */
+.list-card {
+  display: flex; flex-direction: column; gap: var(--spacing-gap-12);
+  padding: var(--spacing-padding-16);
+  background: var(--surface-brand-secondary);
+  border-radius: var(--radius-card-default);
+  filter: var(--elevation-card-default);
+}
+.list-row {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  padding: 0; border: 0; background: transparent; text-align: left;
+  color: var(--foreground-neutral-primary); text-decoration: none; cursor: pointer;
+}
+.list-row--toggle { cursor: default; }
+a.list-row:active, button.list-row:active { opacity: 0.6; }
+.list-row__label { white-space: nowrap; }
+.list-row__right { display: flex; align-items: center; gap: var(--spacing-gap-6); }
+.list-row__value { color: var(--foreground-neutral-secondary); white-space: nowrap; }
+
+.profile { display: flex; align-items: center; gap: var(--spacing-gap-12); width: 100%; }
+.profile__avatar { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; flex-shrink: 0; border-radius: var(--radius-circle-full); background: var(--surface-brand-tertiary); }
+.profile__info { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; white-space: nowrap; }
+.profile__name { color: var(--foreground-neutral-primary); }
+.profile__meta { color: var(--foreground-neutral-tertiary); }
+
+/* 배경 효과 OFF → 관람 화면의 파형·반짝이(시각화 연출)를 숨김 */
+.view.is-bg-off .scene1__wave,
+.view.is-bg-off .scene2__wave-glow,
+.view.is-bg-off .scene2__wave,
+.view.is-bg-off .scene2__star1,
+.view.is-bg-off .scene2__star2 { opacity: 0; }
+.scene1__wave, .scene2__wave-glow, .scene2__wave, .scene2__star1, .scene2__star2 { transition: opacity var(--motion-base) ease; }
 
 /* =========================================================
    4_공연관람 (844×390) — 장면 1·2를 같은 화면에서 전환

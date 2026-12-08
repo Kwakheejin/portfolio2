@@ -97,6 +97,7 @@ a.qr-action, a.bottom-nav__item { text-decoration: none; }
   border-radius: var(--radius-card-poster);
   box-shadow: var(--elevation-card-poster);
   scroll-snap-align: start;
+  scroll-snap-stop: always; /* 세게 넘겨도 한 장씩 멈춤 */
   text-decoration: none; color: inherit;
 }
 .poster-card__media { position: absolute; left: 8.35px; top: 7.24px; width: 105px; height: 121px; overflow: hidden; border-radius: var(--radius-image-poster); }
@@ -183,6 +184,8 @@ a.qr-action, a.bottom-nav__item { text-decoration: none; }
 .toggle__label { white-space: nowrap; }
 .toggle[aria-checked="false"] { flex-direction: row-reverse; padding: 3.5px 7px 3.5px 4px; background: var(--surface-glass-dark); }
 .toggle[aria-checked="false"] .toggle__label { opacity: 0.3; }
+/* 밝은 카드 위 토글(마이페이지): 꺼짐 글자를 어둡게 */
+.list-card .toggle[aria-checked="false"] { color: var(--foreground-neutral-secondary); }
 
 /* ---------- Quick Toggle 133×47 ---------- */
 .quick-toggle {
